@@ -1,0 +1,10 @@
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+.venv/
+.venv*
+.env
+*.wav
+.DS_Store

@@ -1,0 +1,7 @@
+std_msgs/Header header
+string transcription
+string context
+float64 alarmed_probability
+float64 social_probability
+float64 disengaged_probability
+float64[] probabilities

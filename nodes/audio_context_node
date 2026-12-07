@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+PYTHON_EXEC=""
+if [[ -n "${VIRTUAL_ENV:-}" && -x "$VIRTUAL_ENV/bin/python3" ]]; then
+    PYTHON_EXEC="$VIRTUAL_ENV/bin/python3"
+else
+    for workspace in \
+        "$(cd "$SCRIPT_DIR/../.." 2>/dev/null && pwd)" \
+        "$(cd "$SCRIPT_DIR/../../../.." 2>/dev/null && pwd)" \
+        "/home/cn/Documents/presence_modulation-main/context_identification"; do
+        if [[ -n "$workspace" && -x "$workspace/.venv/bin/python3" ]]; then
+            PYTHON_EXEC="$workspace/.venv/bin/python3"
+            break
+        fi
+    done
+fi
+
+if [[ -z "$PYTHON_EXEC" ]]; then
+    PYTHON_EXEC="python3"
+fi
+
+exec "$PYTHON_EXEC" "$SCRIPT_DIR/audio_context_node.py" "$@"
