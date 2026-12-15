@@ -1,14 +1,6 @@
 # MIT License
 # Copyright (c) 2024 Modulate Presence
-#
-# Context classification logic ported from Final/pepper_presence_modulation.py.
-# The pipeline is identical to the Pepper version:
-#   1. Record 3 s of audio and classify the ambient sound with the CNN (model.h5)
-#   2. Transcribe the same audio with Whisper and run sentiment + keyword rules
-#   3. Fuse [p_alarmed, p_social, keyword, sentiment] with the Naive Bayes model (v2)
-#   4. Map the NB class + probability onto the 5 presence states
-# The Pepper-specific parts (qi connection, ALBehaviorManager animations, TTS
-# and the GPT reply that Pepper spoke) are removed.
+
 
 import io
 import os
