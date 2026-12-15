@@ -34,13 +34,22 @@ A ROS 2 Python environment must include the existing packages: `numpy`, `pyaudio
 ros2 launch audio_cim audio_context.launch.py
 ```
 
-Cloud transcription is disabled by default. It is an explicit opt-in:
+The node runs the same pipeline as `Final/pepper_presence_modulation.py`, without the Pepper actions:
+
+1. Record 3 s of audio and classify it with the ambient CNN (`models/model.h5`, copied from `Final/`)
+2. Transcribe it with Whisper, then apply the sentiment-analysis pipeline and the keyword rules
+3. Fuse the ambient, keyword and sentiment confidences with Naive Bayes (`models/NB_model.joblib`, copied from `Final/`)
+4. Map the result to `Alarmed`, `Alert`, `Social`, `Passive` or `Disengaged`
+
+Whisper transcription is on by default, as it was in Final. It needs `OPENAI_API_KEY` in the environment or in `context_identification/.env`. To turn it off (speech is then always treated as `Disengaged`):
 
 ```bash
-ros2 launch audio_cim audio_context.launch.py enable_cloud_transcription:=true
+ros2 launch audio_cim audio_context.launch.py enable_cloud_transcription:=false
 ```
 
-When enabled, set `OPENAI_API_KEY` before launching, or place it in a discovered `.env` file. Speech context uses local semantic and acoustic evidence; audio is never written to disk.
+`loop_delay:=3.0` adds a pause between cycles, like the `time.sleep(3)` in `Final/Context_Classifier.py`.
+
+The classifier also runs standalone, without ROS: `python3 audio_cim/context_classifier.py`.
 
 ## Inspect
 
